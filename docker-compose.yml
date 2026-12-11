@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: etned-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: etned_db
+      POSTGRES_USER: etned_user
+      POSTGRES_PASSWORD: etned_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etned_user -d etned_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

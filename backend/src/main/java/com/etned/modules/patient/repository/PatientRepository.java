@@ -1,0 +1,13 @@
+package com.etned.modules.patient.repository;
+
+import com.etned.modules.patient.entity.Patient;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.UUID;
+
+public interface PatientRepository extends JpaRepository<Patient, UUID> {
+
+    boolean existsByCpf(String cpf);
+
+}
