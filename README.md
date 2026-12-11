@@ -2,16 +2,17 @@
 
 Clinical Management Platform
 
-Open-source SaaS platform for clinic management, starting with dental clinics.
+ETNED is an open-source SaaS platform for clinic management, starting with dental clinics.
 
-## Planned stack
+## Planned Stack
 
-- Java + Spring Boot
-- React + TypeScript
+- Java
+- Spring Boot
+- React
+- TypeScript
 - PostgreSQL
 - Docker
 
-## Status
+## Project Status
 
 Foundation and planning.
-
