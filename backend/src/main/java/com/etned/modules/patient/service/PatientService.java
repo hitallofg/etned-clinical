@@ -4,7 +4,6 @@ package com.etned.modules.patient.service;
 import com.etned.modules.patient.dto.CreatePatientRequest;
 import com.etned.modules.patient.entity.Patient;
 import com.etned.modules.patient.repository.PatientRepository;
-
 import org.springframework.stereotype.Service;
 
 @Service
@@ -18,13 +17,15 @@ public class PatientService {
 
     public Patient createPatient(CreatePatientRequest request) {
 
-        if (patientRepository.existsByCpf(request.getCpf())) {
-            throw new IllegalArgumentException("CPF já cadastrado.");
+        String cpf = request.getCpf().replaceAll("\\D", "");
+
+        if (patientRepository.existsByCpf(cpf)) {
+            throw new DuplicateCpfException("CPF já cadastrado.");
         }
 
         Patient patient = new Patient();
 
-        patient.setCpf(request.getCpf());
+        patient.setCpf(cpf);
         patient.setFullName(request.getFullName());
         patient.setBirthDate(request.getBirthDate());
         patient.setSex(request.getSex());
